@@ -1,0 +1,11 @@
+# Materiais de origem / brand assets brutos (não fazem parte do site publicado)
+Branding/
+Referencias/
+Videos/
+
+# Ferramentas do Claude Code
+.claude/
+
+# Sistema
+.DS_Store
+**/.DS_Store
