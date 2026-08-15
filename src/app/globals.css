@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/* ============================================================
+   WSmart — Design tokens
+   Base #1A1A1A · accent aqua #8DFFEE. Zalando Sans (texto/títulos)
+   + Zalando Sans Expanded (numerais / ghost). Escala tipográfica
+   com dois ritmos ancorados em 16px; espaçamento grade 4px.
+   ============================================================ */
+
+@theme {
+  /* Fonts — wired from next/font in layout.tsx.
+     display = headings (regular width, per the system's --font-heading);
+     expanded = numerals + the giant ghost watermark. */
+  --font-sans: var(--font-zalando), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-zalando), system-ui, sans-serif;
+  --font-expanded: var(--font-zalando-expanded), var(--font-zalando), sans-serif;
+
+  /* Brand + ink colors (drive utilities & arbitrary values) */
+  --color-brand: #8dffee; /* mint-300 */
+  --color-brand-soft: #6cccbd; /* mint-500 */
+  --color-accent-deep: #154a42; /* mint-900 */
+
+  --color-ink-950: #1a1a1a;
+  --color-ink-900: #1a1a1a;
+  --color-ink-850: #1e1e1e;
+  --color-ink-800: #222222;
+  --color-ink-700: #333333;
+  --color-ink-600: #5b5b5b;
+
+  --color-fg: #ffffff;
+  --color-fg-muted: color-mix(in srgb, #ffffff 72%, transparent);
+  --color-fg-subtle: color-mix(in srgb, #ffffff 56%, transparent);
+}
+
+/* ============================================================
+   TOKENS
+   ============================================================ */
+@layer tokens {
+  :root {
+    /* — cor: primitivos — */
+    --ink-900: #1a1a1a;
+    --ink-800: #222222;
+    --ink-700: #333333;
+    --ink-500: #5b5b5b;
+    --paper: #ffffff;
+
+    --mint-300: #8dffee;
+    --mint-500: #6cccbd;
+    --mint-900: #154a42;
+
+    /* — tipografia: famílias semânticas — */
+    --font-body: var(--font-zalando), system-ui, sans-serif;
+    --font-heading: var(--font-zalando), system-ui, sans-serif;
+    --font-hero: var(--font-zalando-expanded), var(--font-zalando), sans-serif;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* — escala: estáticos (UI e leitura) —
+       Namespaced --fs-* to avoid colliding with Tailwind v4's --text-* scale
+       (that collision was silently resizing text-sm/2xl/… utilities). */
+    --fs-3xs: 0.75rem; /* 12 */
+    --fs-2xs: 0.875rem; /* 14 */
+    --fs-xs: 1rem; /* 16 */
+    --fs-sm: 1.125rem; /* 18 — corpo padrão */
+    --fs-md: 1.25rem; /* 20 */
+
+    /* — escala: fluidos (display) — */
+    --fs-lg: clamp(1.25rem, 1.167rem + 0.37vw, 1.5rem); /* 20 → 24 */
+    --fs-xl: clamp(1.375rem, 1.208rem + 0.74vw, 1.875rem); /* 22 → 30 */
+    --fs-2xl: clamp(1.625rem, 1.417rem + 0.93vw, 2.25rem); /* 26 → 36 */
+    --fs-3xl: clamp(2rem, 1.667rem + 1.48vw, 3rem); /* 32 → 48 */
+    --fs-4xl: clamp(2.25rem, 1.667rem + 2.59vw, 4rem); /* 36 → 64 */
+    --fs-5xl: clamp(2.5rem, 1.667rem + 3.7vw, 5rem); /* 40 → 80 */
+    --fs-ghost: clamp(7.5rem, 1.667rem + 25.93vw, 25rem); /* 120 → 400 */
+
+    /* — entrelinha por degrau — */
+    --leading-3xs: 1.4;
+    --leading-2xs: 1.4;
+    --leading-xs: 1.6;
+    --leading-sm: 1.6;
+    --leading-md: 1.5;
+    --leading-lg: 1.45;
+    --leading-xl: 1.35;
+    --leading-2xl: 1.25;
+    --leading-3xl: 1.15;
+    --leading-4xl: 1.1;
+    --leading-5xl: 1.05;
+    --leading-numeral: 0.9;
+
+    /* — tracking por degrau — */
+    --tracking-label: 0.08em;
+    --tracking-normal: 0;
+    --tracking-tight: -0.01em;
+    --tracking-tighter: -0.02em;
+    --tracking-display: -0.03em;
+    --tracking-numeral: -0.04em;
+
+    /* — espaçamento: grade 4px — */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    --space-section: clamp(4rem, 2.667rem + 5.93vw, 8rem); /* 64 → 128 */
+    --space-section-lg: clamp(6rem, 4rem + 8.89vw, 12rem); /* 96 → 192 */
+    --space-gutter: 7.5rem; /* 120 — desktop (tablet/mobile reduzem abaixo) */
+
+    /* — forma e movimento — */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-pill: 999px;
+
+    --duration-fast: 180ms;
+    --duration-base: 320ms;
+    --duration-slow: 800ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --container-max: 1300px;
+    --measure: 68ch;
+
+    /* — camada semântica — */
+    --bg-page: var(--ink-900);
+    --bg-surface: var(--ink-900);
+    --bg-elevated: var(--ink-800);
+
+    --text-primary: var(--paper);
+    --text-secondary: color-mix(in srgb, var(--paper) 72%, transparent);
+    --text-muted: color-mix(in srgb, var(--paper) 56%, transparent);
+    --text-on-accent: var(--ink-700);
+
+    --border-subtle: var(--ink-500);
+    --border-strong: color-mix(in srgb, var(--paper) 24%, transparent);
+
+    --accent: var(--mint-300);
+    --accent-muted: var(--mint-500);
+    --accent-deep: var(--mint-900);
+
+    --overlay-hero: color-mix(in srgb, #000 35%, transparent);
+    --fade-to-page: linear-gradient(180deg, transparent 0%, var(--bg-page) 100%);
+    --gradient-numeric: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+
+    --focus-ring: 2px solid var(--accent);
+
+    /* — compat: nomes usados pelos componentes / Tailwind base — */
+    --background: var(--bg-page);
+    --foreground: var(--text-primary);
+    --ease-smooth: var(--ease-out);
+    --ease-inout: var(--ease-in-out);
+  }
+
+  /* Wide gutter would swallow smaller screens — step it down responsively */
+  @media (max-width: 1024px) {
+    :root {
+      --space-gutter: 3rem; /* 48 — tablet */
+    }
+  }
+  @media (max-width: 640px) {
+    :root {
+      --space-gutter: 1.5rem; /* 24 — mobile */
+
+      /* Tighten body copy for phone reading density (display sizes already
+         clamp down to their fluid minimums on small screens). */
+      --fs-xs: 0.9375rem; /* 16 → 15 */
+      --fs-sm: 1rem; /* 18 → 16 — corpo padrão mobile */
+      --fs-md: 1.125rem; /* 20 → 18 */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 1ms;
+      --duration-base: 1ms;
+      --duration-slow: 1ms;
+    }
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: color-mix(in srgb, var(--paper) 10%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-size: var(--fs-sm);
+  line-height: var(--leading-sm);
+  letter-spacing: var(--tracking-normal);
+  color: var(--text-primary);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* clip (not hidden) prevents horizontal scroll without a nested scroll container */
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 22%, var(--ink-700));
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 40%, var(--ink-700));
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer utilities {
+  /* Glass surface */
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Bright aqua gradient text — for heading accents */
+  .text-gradient-brand {
+    background: linear-gradient(180deg, #d1fff8 0%, #8dffee 55%, #5fe9d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Numeral gradient — bright aqua → deep teal (per token --gradient-numeric) */
+  .text-gradient-numeric {
+    background: var(--gradient-numeric);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .glow-brand {
+    box-shadow: 0 0 40px -8px rgba(141, 255, 238, 0.35);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Bento gallery (from the landing page) */
+  .bento-w1 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: "a a" "b c" "b d" "e e" "f g" "h i";
+    grid-auto-rows: 150px;
+    gap: 12px;
+  }
+  .bento-w1 > :nth-child(1) { grid-area: a; }
+  .bento-w1 > :nth-child(2) { grid-area: b; }
+  .bento-w1 > :nth-child(3) { grid-area: c; }
+  .bento-w1 > :nth-child(4) { grid-area: d; }
+  .bento-w1 > :nth-child(5) { grid-area: e; }
+  .bento-w1 > :nth-child(6) { grid-area: f; }
+  .bento-w1 > :nth-child(7) { grid-area: g; }
+  .bento-w1 > :nth-child(8) { grid-area: h; }
+  .bento-w1 > :nth-child(9) { grid-area: i; }
+  @media (min-width: 768px) {
+    .bento-w1 {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas: "a a b" "c d b" "e e f" "g h i";
+      grid-auto-rows: 230px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
