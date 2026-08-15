@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav } from "@/lib/site";
 import { cn } from "@/components/ui/primitives";
+import { ButtonLink, ArrowIcon } from "@/components/ui/button";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -83,7 +84,7 @@ export function SiteHeader() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 lg:hidden"
+          className="relative z-50 -mr-2 flex h-10 w-10 items-center justify-center lg:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
         >
@@ -102,9 +103,22 @@ export function SiteHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[72px] z-40 bg-[var(--bg-page)]/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 flex h-[100dvh] flex-col justify-between bg-black lg:hidden"
           >
-            <nav className="flex flex-col gap-1 px-[var(--space-gutter)] py-6">
+            {/* Logo — mirrors the navbar position */}
+            <div className="flex h-[72px] shrink-0 items-center px-[var(--space-gutter)]">
+              <Link href="/" onClick={() => setOpen(false)} className="flex items-center" aria-label="WSmart — início">
+                <Image
+                  src="/brand/logo-wordmark.svg"
+                  alt="WSmart"
+                  width={144}
+                  height={64}
+                  className="h-10 w-auto"
+                />
+              </Link>
+            </div>
+
+            <nav className="flex flex-col px-[var(--space-gutter)] pb-12">
               {nav.map((item, i) => (
                 <motion.div
                   key={item.href}
@@ -117,14 +131,30 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "block border-b border-white/8 py-4 text-2xl text-white transition-colors hover:text-[var(--accent)]",
-                      isActive(item.href) ? "font-semibold" : "font-normal",
+                      "block py-3 text-2xl transition-colors",
+                      isActive(item.href)
+                        ? "font-medium text-white"
+                        : "font-normal text-white/40 hover:text-white",
                     )}
                   >
                     {item.label}
                   </Link>
                 </motion.div>
               ))}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.04 * nav.length }}
+              >
+                <ButtonLink
+                  href="/monte-o-seu"
+                  onClick={() => setOpen(false)}
+                  className="mt-8 w-full"
+                >
+                  Montar o meu
+                  <ArrowIcon />
+                </ButtonLink>
+              </motion.div>
             </nav>
           </motion.div>
         )}

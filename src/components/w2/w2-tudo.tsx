@@ -90,7 +90,7 @@ export function W2Tudo() {
                   style={{ gridTemplateColumns: `repeat(${g.cols}, auto)` }}
                 >
                   {g.items.map((it) => (
-                    <div key={it.label} className="flex w-24 flex-col items-center gap-2 text-center">
+                    <div key={it.label} className="flex w-20 flex-col items-center gap-2 text-center sm:w-24">
                       <div className="flex h-16 w-16 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)]">
                         <Icon name={it.icon} weight={200} opsz={40} size={28} className="text-white" />
                       </div>

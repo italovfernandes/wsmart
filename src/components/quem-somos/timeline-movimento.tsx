@@ -66,7 +66,7 @@ export function TimelineMovimento() {
   }, []);
 
   return (
-    <section ref={trackRef} className="relative h-[220vh]">
+    <section ref={trackRef} className="relative mt-[12vh] h-[220vh] md:mt-[8vh]">
       <div className="sticky top-0 flex h-[100svh] items-center py-[var(--space-section)]">
         <div className="w-full px-[var(--space-gutter)]">
           <Reveal>

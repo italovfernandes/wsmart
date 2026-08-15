@@ -19,9 +19,8 @@ export function SiteFooter() {
     <footer className="bg-[var(--ink-800)]">
       <div className="px-[var(--space-gutter)] py-[var(--space-section)]">
         {/* Top row */}
-        <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-white/45">
+        <div className="text-xs uppercase tracking-[0.18em] text-white/45">
           <span>Imóvel em movimento</span>
-          <span>Campina Grande — PB</span>
         </div>
 
         {/* Headline + CTA */}

@@ -36,6 +36,7 @@ function PlayButton({ size = 88 }: { size?: number }) {
  */
 export function Videos() {
   const [active, setActive] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const featured = videos[active];
 
   return (
@@ -43,10 +44,10 @@ export function Videos() {
       <div className="w-full px-[var(--space-gutter)]">
         <SectionHead eyebrow="Vídeos" title="Aperte o play e" accent="conheça por dentro." />
 
-        {/* Featured player */}
+        {/* Featured player — desktop only (mobile opens on thumb tap) */}
         <button
           type="button"
-          className="group relative mt-14 block aspect-video w-full overflow-hidden rounded-[var(--radius-md)] border border-white/10 text-left"
+          className="group relative mt-14 hidden aspect-video w-full overflow-hidden rounded-[var(--radius-md)] border border-white/10 text-left md:block"
         >
           <Image
             key={featured.src}
@@ -67,14 +68,17 @@ export function Videos() {
         </button>
 
         {/* Thumbnails */}
-        <div className="mt-[17px] grid gap-[17px] sm:grid-cols-3">
+        <div className="mt-12 grid gap-[17px] sm:grid-cols-3 md:mt-[17px]">
           {videos.map((v, i) => {
             const on = i === active;
             return (
               <button
                 key={v.title}
                 type="button"
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  setMobileOpen(true);
+                }}
                 aria-pressed={on}
                 className="group relative block aspect-video w-full overflow-hidden rounded-[var(--radius-md)] border text-left transition-colors"
                 style={{ borderColor: on ? "var(--accent)" : "rgba(255,255,255,0.1)" }}
@@ -95,6 +99,39 @@ export function Videos() {
           })}
         </div>
       </div>
+
+      {/* Mobile fullscreen player — opens when a thumbnail is tapped */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-[60] flex flex-col bg-black md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-1 self-end px-[var(--space-gutter)] py-6 text-sm uppercase tracking-[0.14em] text-white"
+            aria-label="Fechar vídeo"
+          >
+            Fechar
+            <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+          <div className="relative flex-1">
+            <Image
+              key={featured.src}
+              src={featured.src}
+              alt={featured.title}
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <PlayButton size={80} />
+            </span>
+          </div>
+          <p className="px-[var(--space-gutter)] py-8 text-center font-normal text-white" style={{ fontSize: "var(--fs-lg)" }}>
+            {featured.title}
+          </p>
+        </div>
+      )}
     </section>
   );
 }

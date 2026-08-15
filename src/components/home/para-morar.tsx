@@ -26,22 +26,8 @@ export function ParaMorar() {
       className="relative overflow-hidden md:h-[100svh]"
       style={{ background: TEAL }}
     >
-      {/* Portrait (man + setas) — full-bleed to the left & bottom, full height.
-          object-contain keeps the whole figure + arrow ring visible. */}
-      <div className="relative h-[54vh] w-full md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[52%]">
-        <Image
-          src="/renders/para-morar.png"
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 52vw"
-          className="object-contain object-bottom md:object-left-bottom"
-        />
-      </div>
-
-      {/* Claim — right half */}
-      <div className="relative flex flex-col justify-center px-[var(--space-gutter)] py-14 text-center md:ml-[52%] md:h-full md:py-0 md:pl-10 md:text-left">
+      {/* Claim — right half (comes first on mobile, per request) */}
+      <div className="relative flex flex-col justify-center px-[var(--space-gutter)] pb-8 pt-14 text-center md:ml-[52%] md:h-full md:py-0 md:pl-10 md:text-left">
         <Reveal>
           <h2
             className="font-normal leading-[1.12] tracking-[-0.02em] text-white"
@@ -62,6 +48,19 @@ export function ParaMorar() {
             <Chevron />
           </ButtonLink>
         </Reveal>
+      </div>
+
+      {/* Portrait (man + setas) — below the text on mobile; full-bleed left on desktop */}
+      <div className="relative h-[48vh] w-full md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[52%]">
+        <Image
+          src="/renders/para-morar.png"
+          alt=""
+          aria-hidden
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 52vw"
+          className="object-contain object-bottom md:object-left-bottom"
+        />
       </div>
     </section>
   );

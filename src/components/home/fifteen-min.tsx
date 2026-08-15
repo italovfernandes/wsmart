@@ -7,10 +7,10 @@ import { BlurWords } from "@/components/ui/reveal";
 type Pin = { label: string; left: string; top: string };
 
 const defaultPins: Pin[] = [
-  { label: "Padarias", left: "20%", top: "66%" },
-  { label: "Mercados", left: "40%", top: "76%" },
-  { label: "Hospitais", left: "57%", top: "69%" },
-  { label: "Shoppings", left: "75%", top: "73%" },
+  { label: "Padarias", left: "16%", top: "30%" },
+  { label: "Mercados", left: "80%", top: "26%" },
+  { label: "Hospitais", left: "20%", top: "74%" },
+  { label: "Shoppings", left: "78%", top: "72%" },
 ];
 
 /**

@@ -20,12 +20,14 @@ export function WDabliu() {
   const trackRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     const img = imgRef.current;
     const content = contentRef.current;
+    const scrim = scrimRef.current;
     const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
     const apply = () => {
@@ -34,6 +36,8 @@ export function WDabliu() {
       if (img) img.style.objectPosition = `50% ${10 + p * 80}%`;
       const c = clamp((p - 0.5) / 0.2); // fades in across the last 100vh
       if (content) content.style.opacity = String(c);
+      // Subtle 10% black scrim that fades in with the claim, for legibility.
+      if (scrim) scrim.style.opacity = String(0.1 * c);
     };
     apply();
     window.addEventListener("scroll", apply, { passive: true });
@@ -54,6 +58,9 @@ export function WDabliu() {
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: "50% 10%" }}
         />
+
+        {/* 10% black scrim — fades in with the claim */}
+        <div ref={scrimRef} aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 0 }} />
 
         {/* Content */}
         <div

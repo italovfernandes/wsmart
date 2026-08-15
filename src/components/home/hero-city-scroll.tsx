@@ -81,8 +81,12 @@ export function HeroCityScroll() {
           poster="/renders/hero-static.jpg"
           aria-hidden
           className="absolute inset-0 h-full w-full object-cover"
-          onLoadedMetadata={(e) => {
-            e.currentTarget.currentTime = 0;
+          onLoadedData={(e) => {
+            const v = e.currentTarget;
+            v.currentTime = 0;
+            // Force the first frame to paint — otherwise mobile shows a black
+            // frame until you navigate away and back.
+            v.play().then(() => v.pause()).catch(() => {});
           }}
         >
           <source src="/video/hero-earth-scrub.mp4" type="video/mp4" />
@@ -114,7 +118,7 @@ export function HeroCityScroll() {
         {/* ── HERO layer (content + movement mark, fades together) ── */}
         <div ref={heroRef} className="absolute inset-0 z-10" style={{ opacity: 1 }}>
           {/* Big outlined "setas" background motif — spins in a slow loop */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 w-[90%] -translate-x-1/2 -translate-y-1/2">
+          <div className="pointer-events-none absolute left-1/2 top-1/2 w-[170%] -translate-x-1/2 -translate-y-1/2 md:w-[90%]">
             <SetasOutline className="w-full [animation:spin_16s_linear_infinite]" />
           </div>
 
