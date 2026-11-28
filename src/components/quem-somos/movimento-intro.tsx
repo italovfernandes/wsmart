@@ -102,6 +102,12 @@ export function MovimentoIntro() {
           <div className="space-y-8 text-white/85" style={{ fontSize: "var(--fs-lg)", lineHeight: "var(--leading-lg)" }}>
             <Reveal>
               <p>
+                Fundada em 2010, a Wanderley Construções leva adiante a história da família
+                Wanderley, presente há mais de 80 anos em Campina Grande.
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <p>
                 O mundo é feito de movimento. É ele quem faz a vida acontecer, quem faz as
                 coisas se transformarem. É o movimento que inspira, o movimento que faz a
                 gente acreditar que tudo é possível. O movimento está no bater de asas em
@@ -109,9 +115,9 @@ export function MovimentoIntro() {
                 de você.
               </p>
             </Reveal>
-            <Reveal delay={0.05}>
+            <Reveal delay={0.1}>
               <p>
-                Com mais de 10 anos de história, a Wanderley Construtora dá vida à sua nova
+                A Wanderley Construtora dá vida à sua nova
                 marca: viva, fluida e, claro, que se move em direção ao seu investimento.
                 Conheça a WSmart, uma plataforma inteligente para rentabilizar seu
                 investimento ou simplesmente comprar o apê dos seus sonhos. Com localizações

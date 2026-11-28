@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const plantas = [
-  { tab: "Térreo", src: "/renders/w2-planta-1.jpg" },
-  { tab: "Pavimento tipo A", src: "/renders/w2-planta-2.jpg" },
-  { tab: "Pavimento tipo B", src: "/renders/w2-planta-3.jpg" },
+  { tab: "Studio 24,75m²", src: "/renders/w2-studio.png" },
+  { tab: "2 quartos 43,77m²", src: "/renders/w2-2q-43.png" },
+  { tab: "2 quartos 45,14m²", src: "/renders/w2-2q-45.png" },
 ];
 
 const ACCENT = "var(--accent)";

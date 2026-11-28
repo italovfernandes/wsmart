@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const selos = [
   { code: "ISO 9001", text: "Sistema de Gestão da Qualidade" },
   { code: "PBQP-H Nível A", text: "Qualidade e Produtividade no Habitat" },
-  { code: "Casa Verde e Amarela", text: "Selo Caixa Econômica" },
+  { code: "Selo Casa Azul + CAIXA", text: "Nível Safira — CAIXA Econômica" },
 ];
 
 export default function QuemSomosPage() {
@@ -85,7 +85,7 @@ export default function QuemSomosPage() {
       {/* 2026 · WSmart — closing brand statement (same treatment as "Imóvel em movimento") */}
       <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[var(--bg-page)]">
         <Image
-          src="/renders/quem-close.jpg"
+          src="/renders/quem-close-concreto.jpg"
           alt=""
           aria-hidden
           fill

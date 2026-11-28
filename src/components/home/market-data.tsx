@@ -43,6 +43,26 @@ export function MarketData() {
               provenientes do aluguel e 12,9% da valorização.
             </p>
           </Reveal>
+          <Reveal delay={0.15}>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1" style={{ fontSize: "var(--fs-xs)" }}>
+              <a
+                href="https://ibre.fgv.br/blog-da-conjuntura-economica/artigos/rentabilidade-do-investimento-em-imoveis-esta-acima-do-pre"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/55 underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline"
+              >
+                Fonte: FGV IBRE
+              </a>
+              <a
+                href="https://publicfiles.data.quintoandar.com.br/research/estudo_fgv_ibre_rentabilidade.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/55 underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline"
+              >
+                Estudo FGV IBRE × QuintoAndar (PDF)
+              </a>
+            </div>
+          </Reveal>
         </div>
 
         {/* ── Right: big number + chart ── */}

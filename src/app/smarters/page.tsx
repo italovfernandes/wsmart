@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 const lifestyle = [
-  { src: "/renders/life-cafe.jpg", caption: "Café" },
-  { src: "/renders/life-estilo.jpg", caption: "Estilo" },
-  { src: "/renders/life-movimento.jpg", caption: "Movimento" },
-  { src: "/renders/life-arlivre.jpg", caption: "Ar livre" },
-  { src: "/renders/life-casa.jpg", caption: "Em casa" },
-  { src: "/renders/life-bemestar.jpg", caption: "Bem-estar" },
+  { src: "/renders/life-cafe-br.jpg", caption: "Café" },
+  { src: "/renders/life-estilo-br.jpg", caption: "Estilo" },
+  { src: "/renders/life-movimento-br.jpg", caption: "Movimento" },
+  { src: "/renders/life-arlivre-br.jpg", caption: "Ar livre" },
+  { src: "/renders/life-casa-br.jpg", caption: "Em casa" },
+  { src: "/renders/life-bemestar-br.jpg", caption: "Bem-estar" },
 ];
 
 export default function SmartersPage() {

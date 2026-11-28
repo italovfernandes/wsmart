@@ -17,12 +17,12 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "Cuidados",
+    title: "Wellness",
     cols: 2,
     items: [
       { label: "Spa & Relax", icon: "spa" },
       { label: "Espaço Mulher", icon: "self_care" },
-      { label: "PetCare", icon: "pets" },
+      { label: "Paisagismo", icon: "yard" },
       { label: "Sauna", icon: "sauna" },
     ],
   },
@@ -34,6 +34,7 @@ const groups: Group[] = [
       { label: "Market", icon: "storefront" },
       { label: "Lavanderia", icon: "local_laundry_service" },
       { label: "Adm", icon: "business_center" },
+      { label: "PetCare", icon: "pets" },
     ],
   },
   {

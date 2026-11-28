@@ -34,15 +34,18 @@ export function W1Hero() {
           W1 • Parque do Povo
         </p>
         <h1
-          className="mt-5 max-w-[20ch] text-balance font-normal leading-[1.08] tracking-[-0.02em] text-white"
+          className="mt-5 max-w-[22ch] text-balance font-normal leading-[1.08] tracking-[-0.02em] text-white"
           style={{ fontSize: "var(--fs-4xl)" }}
         >
-          Todo primeiro passo merece ser{" "}
-          <span className="text-[var(--accent)]">incrível!</span>
+          Um mês de rentabilidade que vale por um ano:{" "}
+          <span className="text-[var(--accent)]">ao lado do Parque do Povo.</span>
         </h1>
-        <p className="mt-6 text-[var(--text-secondary)]" style={{ fontSize: "var(--fs-md)" }}>
-          Conheça nosso primeiro empreendimento
-        </p>
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/60 bg-[var(--accent)]/10 px-4 py-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
+          <span className="font-semibold uppercase tracking-[0.12em] text-white" style={{ fontSize: "var(--fs-xs)" }}>
+            Fachada ativa + 02 Lojas
+          </span>
+        </div>
       </div>
     </section>
   );

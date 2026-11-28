@@ -37,13 +37,19 @@ export function W2Hero() {
           className="mt-5 max-w-[24ch] font-normal leading-[1.08] tracking-[-0.02em] text-white"
           style={{ fontSize: "var(--fs-4xl)" }}
         >
-          À 200 metros do maior
+          À 200 metros do melhor
           <br />
-          <span className="text-[var(--accent)]">Campus</span> da cidade
+          <span className="text-[var(--accent)]">Campus do Nordeste</span>
         </h1>
-        <p className="mt-6 text-[var(--text-secondary)]" style={{ fontSize: "var(--fs-md)" }}>
-          Conheça nosso empreendimento universitário
-        </p>
+        <a
+          href="https://www.gov.br/ufcg/pt-br/assuntos/noticias/2025/ufcg-avanca-dez-posicoes-no-ranking-universitario-da-folha"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-block text-white/50 transition-colors hover:text-[var(--accent)] hover:underline"
+          style={{ fontSize: "var(--fs-sm)" }}
+        >
+          Fonte: Folha de S. Paulo
+        </a>
       </div>
     </section>
   );

@@ -4,11 +4,9 @@ import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/ui/reveal";
 
 const timeline = [
-  { year: "1980", text: "Família Wanderley se torna referência em empreendedorismo." },
-  { year: "2010", text: "Surge a Wanderley Construções." },
-  { year: "2019", text: "Entrega de 385 unidades habitacionais." },
-  { year: "2020–2026", text: "640 unidades em construção." },
-  { year: "2023", text: "Criação do sistema W de Construção." },
+  { year: "1942", text: "Pioneirismo na área de saúde, participando da transformação da cidade." },
+  { year: "2024", text: "1º Selo Casa Azul + CAIXA, Nível Safira da Paraíba." },
+  { year: "2026", text: "Nasce a WSmart." },
 ];
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -78,7 +76,7 @@ export function TimelineMovimento() {
             </h2>
           </Reveal>
 
-          <ol className="mt-16 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-16 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {timeline.map((t, i) => (
               <li key={t.year}>
                 {/* Node + dashed connector */}

@@ -3,7 +3,7 @@ export const site = {
   tagline: "Imóvel em movimento",
   phone: "(83) 99195-7727",
   whatsapp: "https://wa.me/5583991957727",
-  email: "contato@wsmart.com.br",
+  email: "contato@wsmartinc.com.br",
   address: "Rua Major Belmiro, São José — ao lado do Parque do Povo.",
   city: "Campina Grande / PB",
   instagram: "https://instagram.com/wsmartinc",

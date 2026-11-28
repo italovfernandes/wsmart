@@ -44,13 +44,13 @@ const EMP: Record<
 
 const FIELDS = [
   { key: "perfil", label: "Você é", options: ["Sou Investidor", "Sou Morador"] },
-  { key: "tipologia", label: "Tipologia", options: ["Flat", "Apto 2Q", "Apto 3Q"] },
-  { key: "andar", label: "Preferência de andar", options: ["Andar mais baixo", "Andar mais alto"] },
+  { key: "tipologia", label: "Tipo de apartamento", options: ["Flat", "Apto 1Q", "Apto 2Q1S", "Apto 3Q1S"] },
+  { key: "andar", label: "Preferência de andar", options: ["Andar mais baixo", "Andar mais alto", "Ainda não sei"] },
   { key: "vaga", label: "Vaga de garagem", options: ["Preciso", "Não preciso"] },
   {
     key: "pagamento",
     label: "Forma de pagamento",
-    options: ["Entrada + financiamento", "Financiamento total", "Pagamento integral"],
+    options: ["Financiamento bancário", "Financiamento direto com a construtora", "Pagamento integral"],
   },
 ] as const;
 

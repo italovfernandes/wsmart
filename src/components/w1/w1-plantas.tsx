@@ -3,9 +3,11 @@
 import { useEffect, useRef } from "react";
 
 const plantas = [
-  { tab: "Flats de 23 à 33m²", src: "/renders/planta-1.jpg" },
-  { tab: "Aptos 02 qts 47m²", src: "/renders/planta-2.jpg" },
-  { tab: "Aptos 03 qts 70m²", src: "/renders/planta-3.jpg" },
+  { tab: "Flat 23,41m²", src: "/renders/w1-flat-01.png" },
+  { tab: "Flat 33,36m²", src: "/renders/w1-flat-02.png" },
+  { tab: "Flat 31,00m²", src: "/renders/w1-flat-03.png" },
+  { tab: "2 quartos 47,13m²", src: "/renders/w1-2q.png" },
+  { tab: "3 quartos 70,21m²", src: "/renders/w1-3q.png" },
 ];
 
 const ACCENT = "var(--accent)";
@@ -78,7 +80,7 @@ export function W1Plantas() {
   };
 
   return (
-    <section ref={trackRef} className="relative h-[300vh] bg-[var(--bg-page)]">
+    <section ref={trackRef} className="relative h-[500vh] bg-[var(--bg-page)]">
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-[var(--space-gutter)] py-[9vh]">
         {/* Title */}
         <h2

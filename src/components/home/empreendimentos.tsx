@@ -10,6 +10,7 @@ type Empreendimento = {
   title: string;
   subtitle: [string, string];
   href: string;
+  source?: { label: string; href: string };
 };
 
 const empreendimentos: Empreendimento[] = [
@@ -32,10 +33,14 @@ const empreendimentos: Empreendimento[] = [
     side: "right",
     title: "W2 Universitário",
     subtitle: [
-      "Vizinho ao maior campus universitário do estado.",
+      "Em frente à melhor universidade de porte médio do Nordeste.",
       "Receita garantida de Janeiro a Janeiro",
     ],
     href: "/empreendimentos/w2",
+    source: {
+      label: "Folha de S. Paulo",
+      href: "https://www.gov.br/ufcg/pt-br/assuntos/noticias/2025/ufcg-avanca-dez-posicoes-no-ranking-universitario-da-folha",
+    },
   },
 ];
 
@@ -43,7 +48,7 @@ const empreendimentos: Empreendimento[] = [
 const SCRIM =
   "linear-gradient(180deg, rgba(34,34,34,0) 0%, rgba(34,34,34,0.24) 25%, rgba(34,34,34,0.62) 50%, rgba(34,34,34,1) 90%)";
 
-function Card({ tag, image, ghost, side, title, subtitle, href }: Empreendimento) {
+function Card({ tag, image, ghost, side, title, subtitle, href, source }: Empreendimento) {
   const isRight = side === "right";
   return (
     <div className="relative h-[100svh] w-full overflow-hidden bg-[var(--ink-800)]">
@@ -102,6 +107,17 @@ function Card({ tag, image, ghost, side, title, subtitle, href }: Empreendimento
           <br />
           {subtitle[1]}
         </p>
+        {source && (
+          <a
+            href={source.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 text-white/55 underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline"
+            style={{ fontSize: "var(--fs-xs)" }}
+          >
+            Fonte: {source.label}
+          </a>
+        )}
         <ButtonLink href={href} className="mt-8">
           Saiba mais
           <ArrowIcon />
